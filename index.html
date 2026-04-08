@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genially Task Builder - ELT Workshop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        
+        body { font-family: 'Poppins', sans-serif; background-color: #1a1a24; color: #e0e0ff; display: flex; padding: 20px; gap: 20px; height: 100vh; margin: 0; box-sizing: border-box; overflow: hidden; position: relative; }
+        
+        body::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 15% 50%, rgba(76, 58, 120, 0.2), transparent 25%), radial-gradient(circle at 85% 30%, rgba(41, 128, 185, 0.15), transparent 25%); z-index: -1; }
+        .stars { position: absolute; width: 2px; height: 2px; background: transparent; box-shadow: 150px 200px #FFF, 300px 50px #FFF, 500px 500px #FFF, 800px 100px #FFF, 900px 400px #FFF, 1200px 200px #FFF, 1400px 600px #FFF, 50px 800px #FFF, 400px 900px #FFF, 1000px 800px #FFF; z-index: -1; animation: twinkle 4s infinite alternate; }
+        @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; box-shadow: 150px 200px #FFF, 300px 50px #ffddaa, 500px 500px #FFF, 800px 100px #aad4ff, 900px 400px #FFF, 1200px 200px #FFF, 1400px 600px #ffddaa, 50px 800px #FFF, 400px 900px #aad4ff, 1000px 800px #FFF; } }
+
+        .editor-panel, .preview-panel { background-color: rgba(30, 30, 45, 0.85); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid rgba(255, 255, 255, 0.05); z-index: 1; }
+        .editor-panel { width: 45%; display: flex; flex-direction: column; overflow-y: auto; }
+        .preview-panel { width: 55%; display: flex; flex-direction: column; position: relative; }
+        
+        .editor-panel::-webkit-scrollbar { width: 8px; }
+        .editor-panel::-webkit-scrollbar-thumb { background: #4b4b6a; border-radius: 4px; }
+        
+        h1 { color: #a29bfe; font-weight: 800; font-size: 26px; margin: 0 0 5px 0; text-align: center; text-transform: uppercase; letter-spacing: 2px;}
+        .subtitle { text-align: center; color: #8e8eaf; font-size: 12px; margin-bottom: 20px; letter-spacing: 0.5px;}
+        h3 { color: #d0cfff; font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid #4b4b6a; padding-bottom: 5px; margin-top: 25px; text-transform: uppercase; letter-spacing: 1px;}
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 12px; color: #b5b5c3; text-transform: uppercase;}
+        input[type="text"], select, textarea { width: 100%; padding: 10px 15px; border-radius: 10px; border: 1px solid #4b4b6a; background-color: #272738; color: #fff; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; transition: 0.3s; }
+        input[type="text"]:focus, select:focus, textarea:focus { border-color: #a29bfe; outline: none; box-shadow: 0 0 10px rgba(162, 155, 254, 0.2); }
+        input[type="color"] { padding: 0; border: none; width: 100%; height: 36px; border-radius: 8px; cursor: pointer; background: transparent; }
+        textarea { resize: vertical; min-height: 100px; white-space: pre; }
+        
+        .flex-row { display: flex; gap: 15px; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; }
+        .flex-col { flex: 1; min-width: 120px; }
+        .tool-btn { background: #4b4b6a; color: #fff; border: none; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; margin-left: 10px; transition: 0.2s;}
+        .tool-btn:hover { background: #a29bfe; color: #000; }
+
+        #previewFrame { width: 100%; flex: 1; border: 2px dashed #4b4b6a; border-radius: 15px; background-color: #2a2a35; background-image: linear-gradient(45deg, #1e1e2d 25%, transparent 25%, transparent 75%, #1e1e2d 75%, #1e1e2d), linear-gradient(45deg, #1e1e2d 25%, transparent 25%, transparent 75%, #1e1e2d 75%, #1e1e2d); background-size: 20px 20px; background-position: 0 0, 10px 10px;}
+        
+        button.gen-btn { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 15px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 800; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); margin-top: 20px;}
+        button.gen-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6); }
+        
+        #generated-code { height: 80px; margin-top: 10px; background: #1a1a24; border-color: #4b4b6a; color: #4ae38c; font-family: monospace; font-size: 11px;}
+        .hint { font-size: 11px; color: #8e8eaf; margin-top: 4px; line-height: 1.3;}
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="editor-panel">
+        <h1>Genially Task Builder!</h1>
+        <div class="subtitle">Alina Pogudina 2026 @ELT_workshop</div>
+        
+        <div class="flex-row">
+            <div class="form-group flex-col">
+                <label>Язык интерфейса</label>
+                <select id="uiLang" onchange="debounceGenerate()">
+                    <option value="EN">English</option>
+                    <option value="RU">Русский</option>
+                    <option value="ES">Español</option>
+                    <option value="FR">Français</option>
+                    <option value="DE">Deutsch</option>
+                </select>
+            </div>
+            <div class="form-group flex-col">
+                <label>Тип задания</label>
+                <select id="taskType" onchange="toggleTaskInputs(); debounceGenerate()">
+                    <option value="gap">Gap-Fill (Вставить слова - Drag&Drop)</option>
+                    <option value="quiz">Quiz (Умный выбор)</option>
+                    <option value="sort">Sort (Расставить по порядку)</option>
+                    <option value="match">Matching (Сопоставить колонки)</option>
+                </select>
+            </div>
+        </div>
+
+        <h3>Шрифты и Цвета</h3>
+        <div class="flex-row">
+            <div class="form-group flex-col">
+                <label>Шрифт Вопроса</label>
+                <select id="qFont" onchange="debounceGenerate()">
+                    <option value="'Montserrat', sans-serif">Montserrat (Четкий)</option>
+                    <option value="'Russo One', sans-serif">Russo One (Жирный)</option>
+                    <option value="'Comfortaa', sans-serif">Comfortaa (Округлый)</option>
+                    <option value="'Jura', sans-serif">Jura (Космический)</option>
+                    <option value="'Kurale', serif">Kurale (Сказочный)</option>
+                    <option value="'Caveat', cursive">Caveat (Рукописный)</option>
+                    <option value="'Neucha', cursive">Neucha (Игривый)</option>
+                    <option value="'Marck Script', cursive">Marck Script (Каллиграфия)</option>
+                    <option value="'Amatic SC', cursive">Amatic SC (Узкий)</option>
+                </select>
+            </div>
+            <div class="form-group flex-col">
+                <label>Шрифт Ответов</label>
+                <select id="aFont" onchange="debounceGenerate()">
+                    <option value="'Montserrat', sans-serif">Montserrat (Четкий)</option>
+                    <option value="'Roboto', sans-serif">Roboto (Классика)</option>
+                    <option value="'Comfortaa', sans-serif">Comfortaa (Округлый)</option>
+                    <option value="'Jura', sans-serif">Jura (Космический)</option>
+                    <option value="'Kurale', serif">Kurale (Сказочный)</option>
+                    <option value="'Caveat', cursive">Caveat (Рукописный)</option>
+                    <option value="'Neucha', cursive">Neucha (Игривый)</option>
+                    <option value="'Marck Script', cursive">Marck Script (Каллиграфия)</option>
+                    <option value="'Amatic SC', cursive">Amatic SC (Узкий)</option>
+                </select>
+            </div>
+        </div>
+        <div class="flex-row">
+            <div class="form-group flex-col"><label>Цвет Вопроса</label><input type="color" id="qColor" value="#ffffff" onchange="debounceGenerate()"></div>
+            <div class="form-group flex-col"><label>Цвет Ответов (Текст)</label><input type="color" id="aColor" value="#ffffff" onchange="debounceGenerate()"></div>
+            <div class="form-group flex-col"><label>Цвет Плашек (Фон)</label><input type="color" id="boxColor" value="#2d3436" onchange="debounceGenerate()"></div>
+            <div class="form-group flex-col"><label>Неон (Свечение/Рамки)</label><input type="color" id="neonColor" value="#a29bfe" onchange="debounceGenerate()"></div>
+        </div>
+
+        <!-- СЕКЦИЯ GAP-FILL -->
+        <div id="sec-gap">
+            <h3>Настройки Gap-Fill</h3>
+            <div class="form-group">
+                <label>Задание</label>
+                <input type="text" id="gapQ" value="Fill in the missing words:" oninput="debounceGenerate()">
+            </div>
+            <div class="flex-row">
+                <div class="form-group flex-col">
+                    <label>Расположение банка слов</label>
+                    <select id="gapLayout" onchange="debounceGenerate()">
+                        <option value="top">Сверху</option>
+                        <option value="bottom">Снизу</option>
+                        <option value="left">Слева (в столбик)</option>
+                        <option value="right">Справа (в столбик)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex-row">
+                <div class="form-group flex-col" style="flex: 2;">
+                    <label>Текст (ставьте * вместо пропуска)</label>
+                    <textarea id="gapText" rows="6" oninput="debounceGenerate()">The * is a star at the center of our * system. Eight planets * around it.</textarea>
+                    <div class="hint">Вместо каждого пропущенного слова просто поставьте звездочку (*).</div>
+                </div>
+                <div class="form-group flex-col" style="flex: 1;">
+                    <label>Слова по порядку</label>
+                    <textarea id="gapAnswers" rows="6" oninput="debounceGenerate()">sun
+solar
+orbit</textarea>
+                    <div class="hint">Каждое слово с новой строки.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ QUIZ -->
+        <div id="sec-quiz" style="display:none;">
+            <h3>Настройки Quiz</h3>
+            <div class="flex-row">
+                <div class="form-group flex-col">
+                    <label>ВОПРОСЫ (Каждый с новой строки)</label>
+                    <textarea id="quizQ" rows="8" oninput="debounceGenerate()">Which planet is a gas giant?
+Is the sun a star?
+Select two rocky planets:</textarea>
+                </div>
+                <div class="form-group flex-col">
+                    <label>ОТВЕТЫ (Разделитель | )</label>
+                    <textarea id="quizA" rows="8" oninput="debounceGenerate()">Jupiter * | Earth | Venus
+Yes * | No
+Mars * | Saturn | Earth *</textarea>
+                </div>
+            </div>
+            <div class="hint">Добавьте * к правильным ответам. Если правильный ответ один - игра разрешит выбрать только один вариант.</div>
+        </div>
+
+        <!-- СЕКЦИЯ SORT -->
+        <div id="sec-sort" style="display:none;">
+            <h3>Настройки Сортировки (Drag & Drop)</h3>
+            <div class="form-group">
+                <label>Задание</label>
+                <input type="text" id="sortQ" value="Put the words in the correct order:" oninput="debounceGenerate()">
+            </div>
+            <div class="form-group">
+                <label>Элементы в ПРАВИЛЬНОМ порядке</label>
+                <textarea id="sortA" rows="5" oninput="debounceGenerate()">The
+astronaut
+landed
+on
+the moon</textarea>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ MATCHING -->
+        <div id="sec-match" style="display:none;">
+            <h3>Настройки Сопоставления (Drag & Drop)</h3>
+            <div class="form-group">
+                <label>Задание</label>
+                <input type="text" id="matchQ" value="Match the halves:" oninput="debounceGenerate()">
+            </div>
+            <div class="flex-row">
+                <div class="form-group flex-col">
+                    <label>Левая колонка (Неподвижно)</label>
+                    <textarea id="matchLeft" rows="5" oninput="debounceGenerate()">A dog
+A cat</textarea>
+                </div>
+                <div class="form-group flex-col">
+                    <label>Правая колонка (Перетаскивать)</label>
+                    <textarea id="matchRight" rows="5" oninput="debounceGenerate()">barks
+meows</textarea>
+                </div>
+            </div>
+        </div>
+
+        <button class="gen-btn" id="copyBtn" onclick="copyCode()">Сгенерировать Iframe-код</button>
+        <textarea id="generated-code" readonly placeholder="Ваш код появится здесь..."></textarea>
+    </div>
+
+    <div class="preview-panel">
+        <h2 style="color: #fff; margin-top:0; font-size: 20px;">Предпросмотр</h2>
+        <iframe id="previewFrame" src="" frameborder="0" allow="autoplay"></iframe>
+    </div>
+
+    <script>
+        function toggleTaskInputs() {
+            let mode = document.getElementById('taskType').value;
+            document.getElementById('sec-quiz').style.display = mode === 'quiz' ? 'block' : 'none';
+            document.getElementById('sec-sort').style.display = mode === 'sort' ? 'block' : 'none';
+            document.getElementById('sec-match').style.display = mode === 'match' ? 'block' : 'none';
+            document.getElementById('sec-gap').style.display = mode === 'gap' ? 'block' : 'none';
+        }
+
+        function getInputs() {
+            let mode = document.getElementById('taskType').value;
+            let data = {};
+
+            if (mode === 'quiz') {
+                let qLines = document.getElementById('quizQ').value.split('\n').map(s=>s.trim()).filter(s=>s);
+                let aLines = document.getElementById('quizA').value.split('\n').map(s=>s.trim()).filter(s=>s);
+                let quizArr = [];
+                let count = Math.min(qLines.length, aLines.length, 20);
+                for(let i=0; i<count; i++) {
+                    let opts = aLines[i].split('|').map(o => {
+                        let t = o.trim(); let c = t.endsWith('*'); if(c) t = t.slice(0, -1).trim();
+                        return {text: t, correct: c};
+                    }).filter(o => o.text !== '');
+                    quizArr.push({ q: qLines[i], options: opts });
+                }
+                data.quizData = quizArr;
+            } 
+            else if (mode === 'sort') {
+                data.q = document.getElementById('sortQ').value;
+                data.items = document.getElementById('sortA').value.split('\n').map(l => l.trim()).filter(l => l !== '').slice(0, 12);
+            } 
+            else if (mode === 'match') {
+                data.q = document.getElementById('matchQ').value;
+                data.left = document.getElementById('matchLeft').value.split('\n').map(l => l.trim()).filter(l => l !== '').slice(0, 12);
+                data.right = document.getElementById('matchRight').value.split('\n').map(l => l.trim()).filter(l => l !== '').slice(0, 12);
+            } 
+            else if (mode === 'gap') {
+                data.q = document.getElementById('gapQ').value;
+                data.layout = document.getElementById('gapLayout').value;
+                
+                let rawText = document.getElementById('gapText').value;
+                let ansText = document.getElementById('gapAnswers').value.split('\n').map(s=>s.trim()).filter(s=>s);
+                
+                let parts = rawText.split('*');
+                let htmlString = '';
+                
+                for(let i = 0; i < parts.length; i++) {
+                    htmlString += parts[i].replace(/\\n/g, '<br>');
+                    if (i < parts.length - 1 && ansText[i]) {
+                        htmlString += '<span class="gap drop-zone" data-answer="' + ansText[i] + '"></span>';
+                    }
+                }
+                
+                data.htmlText = htmlString;
+                data.words = ansText;
+            }
+
+            return {
+                lang: document.getElementById('uiLang').value,
+                mode: mode,
+                qFont: document.getElementById('qFont').value,
+                aFont: document.getElementById('aFont').value,
+                qColor: document.getElementById('qColor').value,
+                aColor: document.getElementById('aColor').value,
+                boxColor: document.getElementById('boxColor').value,
+                neonColor: document.getElementById('neonColor').value,
+                data: data
+            };
+        }
+
+        function generateCode() {
+            const conf = getInputs();
+
+            const innerHTML = `<!DOCTYPE html>
+<html lang="${conf.lang.toLowerCase()}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Comfortaa:wght@700&family=Jura:wght@700&family=Kurale&family=Marck+Script&family=Montserrat:wght@600;800&family=Neucha&family=Roboto:wght@500&family=Russo+One&display=swap');
+    
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; touch-action: none;}
+    * { box-sizing: border-box !important; -webkit-tap-highlight-color: transparent;}
+    
+    #task-container { 
+        position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; 
+        padding: 20px !important; overflow-y: auto !important; overflow-x: hidden !important;
+        display: flex !important; flex-direction: column !important; align-items: center !important; 
+        background: transparent !important; transition: 0.4s;
+    }
+    
+    #task-container::-webkit-scrollbar { width: 6px; }
+    #task-container::-webkit-scrollbar-thumb { background: ${conf.neonColor}; border-radius: 10px; }
+
+    .question { 
+        font-family: ${conf.qFont} !important; color: ${conf.qColor} !important; 
+        font-size: clamp(20px, 4vw, 32px) !important; text-align: center !important; 
+        margin-bottom: 25px !important; width: 100% !important; text-shadow: 0 2px 5px rgba(0,0,0,0.8) !important;
+        line-height: 1.3 !important;
+    }
+
+    .item-box {
+        background: ${conf.boxColor} !important; color: ${conf.aColor} !important;
+        border: 2px solid rgba(255,255,255,0.2) !important; border-radius: 12px !important;
+        padding: 10px 18px !important; font-family: ${conf.aFont} !important; font-size: clamp(16px, 2.5vw, 22px) !important;
+        cursor: grab !important; transition: all 0.2s ease !important; text-align: center !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important; min-height: 45px !important;
+        user-select: none; -webkit-user-select: none;
+    }
+    .item-box:active { cursor: grabbing !important; }
+    
+    .dragging-ghost { opacity: 0.9 !important; border-color: ${conf.neonColor} !important; box-shadow: 0 15px 30px rgba(0,0,0,0.6) !important; z-index: 9999 !important; pointer-events: none !important;}
+    .dragging { opacity: 0 !important; }
+
+    /* АНИМАЦИИ И ЦВЕТА ДЛЯ ПРОВЕРКИ (ТОЛЬКО РАМКИ И СВЕЧЕНИЕ!) */
+    @keyframes errorShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-15px); } 40%, 80% { transform: translateX(15px); } }
+    
+    .item-box.correct-answer { border-color: #ffd700 !important; box-shadow: 0 0 15px #ffd700 !important; }
+    .item-box.wrong-answer { border-color: #ff4757 !important; box-shadow: 0 0 15px #ff4757 !important; animation: errorShake 0.4s ease !important; }
+
+    /* QUIZ */
+    .quiz-grid { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 15px !important; width: 100% !important; max-width: 800px !important; margin-bottom: 30px !important; }
+    .quiz-grid .item-box { flex: 1 1 calc(40% - 15px) !important; min-width: 200px !important; cursor: pointer !important; }
+    .quiz-grid .item-box:hover { border-color: ${conf.neonColor} !important; box-shadow: 0 0 15px ${conf.neonColor} !important; transform: translateY(-2px) !important; }
+    .quiz-grid .item-box.selected { 
+        border-color: ${conf.neonColor} !important; 
+        box-shadow: inset 0 0 0 100px rgba(255,255,255,0.15), 0 0 20px ${conf.neonColor} !important; 
+        transform: scale(1.05) !important; 
+    }
+
+    /* SORT & MATCH */
+    .sort-list { display: flex !important; flex-direction: column !important; gap: 10px !important; width: 100% !important; max-width: 500px !important; margin-bottom: 30px !important; }
+    .sort-list .item-box { width: 100% !important; position: relative !important; touch-action: none;}
+    
+    .match-wrapper { display: flex !important; gap: 20px !important; width: 100% !important; max-width: 800px !important; justify-content: center !important; margin-bottom: 30px !important;}
+    .match-col { display: flex !important; flex-direction: column !important; gap: 10px !important; flex: 1 !important; }
+    
+    /* Левая колонка Matching использует тот же цвет, но с легкой тенью и без ховера */
+    .match-left .item-box { cursor: default !important; border: 2px solid rgba(255,255,255,0.1) !important; box-shadow: inset 0 0 10px rgba(0,0,0,0.3) !important; }
+    .match-right .item-box { border: 2px dashed rgba(255,255,255,0.5) !important; touch-action: none;}
+
+    /* GAP-FILL */
+    .gap-wrapper { display: flex !important; flex-direction: column !important; gap: 25px !important; width: 100% !important; max-width: 900px !important; align-items: center !important; margin-bottom: 30px !important; }
+    .gap-wrapper.top { flex-direction: column !important; }
+    .gap-wrapper.bottom { flex-direction: column-reverse !important; }
+    .gap-wrapper.left { flex-direction: row !important; align-items: flex-start !important; }
+    .gap-wrapper.right { flex-direction: row-reverse !important; align-items: flex-start !important; }
+    
+    .word-bank { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; justify-content: center !important; padding: 15px !important; border: 2px dashed rgba(255,255,255,0.3) !important; border-radius: 15px !important; background: rgba(0,0,0,0.3) !important; width: 100% !important; min-height: 70px !important;}
+    .gap-wrapper.left .word-bank, .gap-wrapper.right .word-bank { flex-direction: column !important; width: 220px !important; flex: none !important; align-items: stretch !important; }
+    
+    .gap-text-container { flex: 1 !important; width: 100% !important; font-family: ${conf.qFont} !important; color: ${conf.qColor} !important; font-size: clamp(18px, 3vw, 24px) !important; line-height: 2.2 !important; text-align: center !important; text-shadow: 0 2px 4px rgba(0,0,0,0.8) !important; }
+    
+    .gap { 
+        display: inline-flex !important; align-items: center !important; justify-content: center !important; 
+        min-width: 100px !important; height: 40px !important; margin: 0 8px !important; vertical-align: middle !important; 
+        border: 2px dashed rgba(255,255,255,0.6) !important; background: rgba(0,0,0,0.4) !important; border-radius: 8px !important; 
+        transition: 0.3s !important; overflow: hidden !important; padding: 0 !important; box-sizing: border-box !important;
+    }
+    .gap.drag-over { border-color: ${conf.neonColor} !important; background: rgba(255,255,255,0.1) !important; box-shadow: 0 0 10px ${conf.neonColor} !important; transform: scale(1.05) !important; }
+    
+    .gap:not(:empty) { border: none !important; background: transparent !important; }
+    .gap .item-box { margin: 0 !important; width: 100% !important; height: 100% !important; box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;}
+
+    /* ИДЕАЛЬНАЯ СЕРАЯ КНОПКА С НЕОНОВЫМ СВЕЧЕНИЕМ */
+    .check-btn {
+        background: #3a3a4a !important; 
+        color: #fff !important; 
+        border: 2px solid ${conf.neonColor} !important; 
+        border-radius: 12px !important;
+        padding: 10px 25px !important; 
+        font-family: 'Montserrat', sans-serif !important; 
+        font-size: 16px !important; 
+        font-weight: 800 !important;
+        text-transform: uppercase !important; 
+        letter-spacing: 1.5px !important; 
+        cursor: pointer !important; 
+        transition: 0.3s !important;
+        box-shadow: 0 0 10px ${conf.neonColor} !important; 
+        margin-top: auto !important; 
+        margin-bottom: 25px !important;
+    }
+    .check-btn:hover { 
+        background: #4b4b5c !important; 
+        box-shadow: 0 0 25px ${conf.neonColor} !important;
+        transform: scale(1.05) !important;
+    }
+
+    .state-error .check-btn { background: #ff4757 !important; border-color: #ff4757 !important; box-shadow: 0 0 30px #ff4757 !important; animation: errorShake 0.5s ease !important;}
+    .state-success { box-shadow: inset 0 0 80px rgba(255,215,0,0.5) !important; border: 4px solid #ffd700 !important; border-radius: 20px !important;}
+    .state-success .check-btn { background: #2ecc71 !important; border-color: #fff !important; box-shadow: 0 0 30px #2ecc71 !important;}
+    .state-win-final { background: rgba(0,0,0,0.8) !important; backdrop-filter: blur(10px); justify-content: center !important;}
+    .state-win-final .question { font-size: clamp(40px, 6vw, 60px) !important; color: #ffd700 !important; text-shadow: 0 0 20px #ffd700 !important; margin:0 !important;}
+
+    .fw-particle { position: fixed !important; width: 8px !important; height: 8px !important; border-radius: 50% !important; pointer-events: none !important; z-index: 9999 !important; animation: shoot 1s ease-out forwards !important; }
+    @keyframes shoot { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0/index.min.js"><\/script>
+<script>
+    window.addEventListener("touchmove", function() {}, {passive: false});
+    MobileDragDrop.polyfill({ holdToDrag: 100 });
+<\/script>
+</head>
+<body>
+<div id="task-container"></div>
+<script>
+(function(){
+    const dict = { EN: { check: "CHECK", win: "PERFECT!" }, RU: { check: "ПРОВЕРИТЬ", win: "ОТЛИЧНО!" }, ES: { check: "COMPROBAR", win: "¡PERFECTO!" }, FR: { check: "VÉRIFIER", win: "PARFAIT!" }, DE: { check: "PRÜFEN", win: "PERFEKT!" } };
+    const lang = dict['${conf.lang}'] || dict['EN'];
+    const mode = '${conf.mode}';
+    const data = ${JSON.stringify(conf.data)};
+    const container = document.getElementById('task-container');
+    let currentQuizIdx = 0;
+
+    function init() {
+        container.innerHTML = '';
+        container.className = '';
+        if (mode === 'quiz') {
+            if(data.quizData && data.quizData.length > 0) buildQuizStep();
+        } else {
+            let qEl = document.createElement('div');
+            qEl.className = 'question';
+            qEl.innerHTML = data.q;
+            container.appendChild(qEl);
+
+            if (mode === 'sort') buildSort();
+            else if (mode === 'match') buildMatch();
+            else if (mode === 'gap') buildGapFill();
+
+            createBtn();
+        }
+    }
+
+    function createBtn() {
+        let btn = document.createElement('button');
+        btn.className = 'check-btn';
+        btn.innerText = lang.check;
+        btn.onclick = checkAnswer;
+        container.appendChild(btn);
+    }
+
+    function buildQuizStep() {
+        container.innerHTML = '';
+        let stepData = data.quizData[currentQuizIdx];
+        
+        let qEl = document.createElement('div'); qEl.className = 'question'; qEl.innerHTML = stepData.q; container.appendChild(qEl);
+        let grid = document.createElement('div'); grid.className = 'quiz-grid';
+        
+        let correctCount = 0;
+        stepData.options.forEach(function(o){ if(o.correct) correctCount++; });
+        let isSingleChoice = (correctCount === 1);
+
+        let opts = [...stepData.options].sort(function(){return Math.random()-0.5});
+        
+        opts.forEach(function(opt) {
+            let box = document.createElement('div'); box.className = 'item-box'; box.innerText = opt.text; box.dataset.correct = opt.correct;
+            box.onclick = function() { 
+                grid.querySelectorAll('.item-box').forEach(function(b){ b.classList.remove('correct-answer', 'wrong-answer'); });
+                if (isSingleChoice) {
+                    let siblings = grid.querySelectorAll('.item-box');
+                    siblings.forEach(function(sib) { if(sib !== box) sib.classList.remove('selected'); });
+                }
+                box.classList.toggle('selected'); 
+            };
+            grid.appendChild(box);
+        });
+        container.appendChild(grid);
+        createBtn();
+    }
+
+    function setupDragLogic() {
+        let draggedEl = null;
+        let ghostEl = null;
+
+        document.addEventListener('dragstart', function(e) {
+            let el = e.target.closest('.item-box.draggable');
+            if(!el) return;
+            draggedEl = el;
+            draggedEl.classList.remove('correct-answer', 'wrong-answer');
+            setTimeout(function(){ draggedEl.classList.add('dragging'); }, 0);
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', '');
+        });
+
+        document.addEventListener('dragend', function(e) {
+            if(draggedEl) draggedEl.classList.remove('dragging');
+            draggedEl = null;
+            document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
+        });
+
+        document.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            if(!draggedEl) return;
+            
+            if (mode === 'gap') {
+                let gap = e.target.closest('.gap');
+                document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
+                if(gap) gap.classList.add('drag-over');
+            } else {
+                let list = e.target.closest('.sort-list, .match-right');
+                if (list) {
+                    const afterElement = getDragAfterElement(list, e.clientY);
+                    if (afterElement == null) { list.appendChild(draggedEl); } 
+                    else { list.insertBefore(draggedEl, afterElement); }
+                }
+            }
+        });
+
+        document.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if(!draggedEl || mode !== 'gap') return;
+            
+            let gap = e.target.closest('.gap');
+            let bank = e.target.closest('.word-bank');
+            let bankEl = document.querySelector('.word-bank');
+
+            document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
+
+            if (gap) {
+                if (gap.firstChild) {
+                    gap.firstChild.classList.remove('correct-answer', 'wrong-answer');
+                    bankEl.appendChild(gap.firstChild);
+                }
+                gap.appendChild(draggedEl);
+            } else if (bank) {
+                bankEl.appendChild(draggedEl);
+            }
+        });
+
+        document.addEventListener('touchstart', function(e) {
+            let el = e.target.closest('.item-box.draggable');
+            if(!el) return;
+            draggedEl = el;
+            draggedEl.classList.remove('correct-answer', 'wrong-answer');
+
+            let rect = el.getBoundingClientRect();
+            ghostEl = el.cloneNode(true);
+            ghostEl.classList.add('dragging-ghost');
+            ghostEl.style.position = 'fixed';
+            ghostEl.style.left = rect.left + 'px';
+            ghostEl.style.top = rect.top + 'px';
+            ghostEl.style.width = rect.width + 'px';
+            ghostEl.style.height = rect.height + 'px';
+            document.body.appendChild(ghostEl);
+
+            draggedEl.classList.add('dragging');
+        }, {passive: false});
+
+        document.addEventListener('touchmove', function(e) {
+            if(!draggedEl || !ghostEl) return;
+            e.preventDefault(); 
+            
+            let touch = e.touches[0];
+            ghostEl.style.left = (touch.clientX - ghostEl.offsetWidth/2) + 'px';
+            ghostEl.style.top = (touch.clientY - ghostEl.offsetHeight/2) + 'px';
+            
+            if(mode === 'gap') {
+                let dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+                let gap = dropTarget ? dropTarget.closest('.gap') : null;
+                document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
+                if(gap) gap.classList.add('drag-over');
+            } else {
+                let dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+                let list = dropTarget ? dropTarget.closest('.sort-list, .match-right') : null;
+                if (list) {
+                    const afterElement = getDragAfterElement(list, touch.clientY);
+                    if (afterElement == null) { list.appendChild(draggedEl); } 
+                    else { list.insertBefore(draggedEl, afterElement); }
+                }
+            }
+        }, {passive: false});
+
+        document.addEventListener('touchend', function(e) {
+            if(!draggedEl || !ghostEl) return;
+            
+            let touch = e.changedTouches[0];
+            let dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+
+            if (mode === 'gap') {
+                let gap = dropTarget ? dropTarget.closest('.gap') : null;
+                let bank = dropTarget ? dropTarget.closest('.word-bank') : null;
+                let bankEl = document.querySelector('.word-bank');
+
+                document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
+
+                if (gap) {
+                    if (gap.firstChild) {
+                         gap.firstChild.classList.remove('correct-answer', 'wrong-answer');
+                         bankEl.appendChild(gap.firstChild);
+                    }
+                    gap.appendChild(draggedEl);
+                } else if (bank) {
+                    bankEl.appendChild(draggedEl);
+                }
+            }
+
+            draggedEl.classList.remove('dragging');
+            ghostEl.remove();
+            draggedEl = null;
+            ghostEl = null;
+        });
+    }
+
+    function getDragAfterElement(container, y) {
+        const draggableElements = [].slice.call(container.querySelectorAll('.draggable:not(.dragging)'));
+        return draggableElements.reduce(function(closest, child) {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) { return { offset: offset, element: child }; } 
+            else { return closest; }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    function buildSort() {
+        let list = document.createElement('div'); list.className = 'sort-list'; list.id = 'sortList';
+        let items = data.items.map(function(t, i){return {t:t, i:i}});
+        let shuffled = [...items].sort(function(){return Math.random()-0.5});
+        shuffled.forEach(function(item) {
+            let box = document.createElement('div'); box.className = 'item-box draggable'; box.innerText = item.t; box.dataset.idx = item.i; box.draggable = true;
+            list.appendChild(box);
+        });
+        container.appendChild(list);
+    }
+
+    function buildMatch() {
+        let wrapper = document.createElement('div'); wrapper.className = 'match-wrapper';
+        let colLeft = document.createElement('div'); colLeft.className = 'match-col match-left';
+        let colRight = document.createElement('div'); colRight.className = 'match-col match-right'; colRight.id = 'matchRightList';
+
+        let rightItems = [];
+        for(let i=0; i<data.left.length; i++) {
+            let bL = document.createElement('div'); bL.className = 'item-box'; bL.innerText = data.left[i]; colLeft.appendChild(bL);
+            let bR = document.createElement('div'); bR.className = 'item-box draggable'; bR.innerText = data.right[i]; bR.dataset.idx = i; bR.draggable = true;
+            rightItems.push(bR);
+        }
+        rightItems.sort(function(){return Math.random()-0.5}).forEach(function(b){colRight.appendChild(b)});
+        wrapper.appendChild(colLeft); wrapper.appendChild(colRight); container.appendChild(wrapper);
+    }
+
+    function buildGapFill() {
+        let wrapper = document.createElement('div'); wrapper.className = 'gap-wrapper ' + data.layout;
+        let bank = document.createElement('div'); bank.className = 'word-bank drop-zone';
+        let textCont = document.createElement('div'); textCont.className = 'gap-text-container';
+        
+        textCont.innerHTML = data.htmlText;
+        
+        let words = [...data.words].sort(function(){return Math.random()-0.5});
+        words.forEach(function(word) {
+            let box = document.createElement('div'); box.className = 'item-box draggable'; box.innerText = word; box.draggable = true;
+            bank.appendChild(box);
+        });
+
+        wrapper.appendChild(bank); wrapper.appendChild(textCont); container.appendChild(wrapper);
+    }
+
+    function checkAnswer() {
+        let isCorrect = true;
+
+        if (mode === 'quiz') {
+            let boxes = document.querySelectorAll('.quiz-grid .item-box'); let hasSel = false;
+            boxes.forEach(function(b) {
+                b.classList.remove('correct-answer', 'wrong-answer');
+                let s = b.classList.contains('selected'); let c = b.dataset.correct === 'true';
+                if(s) {
+                    hasSel = true;
+                    if(c) b.classList.add('correct-answer');
+                    else { b.classList.add('wrong-answer'); isCorrect = false; }
+                } else {
+                    if(c) isCorrect = false;
+                }
+            });
+            if(!hasSel) isCorrect = false;
+            
+            if (isCorrect) {
+                triggerSuccess();
+                setTimeout(function() {
+                    currentQuizIdx++;
+                    if(currentQuizIdx < data.quizData.length) {
+                        container.classList.remove('state-success'); buildQuizStep();
+                    } else { finalWin(); }
+                }, 1500);
+            } else { triggerError(); }
+            return; 
+        } 
+        else if (mode === 'sort') {
+            document.querySelectorAll('#sortList .item-box').forEach(function(b, i) { 
+                b.classList.remove('correct-answer', 'wrong-answer');
+                if (parseInt(b.dataset.idx) === i) {
+                    b.classList.add('correct-answer');
+                } else {
+                    b.classList.add('wrong-answer');
+                    isCorrect = false;
+                }
+            });
+        }
+        else if (mode === 'match') {
+            document.querySelectorAll('#matchRightList .item-box').forEach(function(b, i) { 
+                b.classList.remove('correct-answer', 'wrong-answer');
+                if (parseInt(b.dataset.idx) === i) {
+                    b.classList.add('correct-answer');
+                } else {
+                    b.classList.add('wrong-answer');
+                    isCorrect = false;
+                }
+            });
+        }
+        else if (mode === 'gap') {
+            let gaps = document.querySelectorAll('.gap');
+            let filledCount = 0;
+            document.querySelectorAll('.item-box').forEach(function(b){ b.classList.remove('correct-answer', 'wrong-answer'); });
+
+            gaps.forEach(function(gap) {
+                let box = gap.firstChild;
+                if (box) {
+                    filledCount++;
+                    if (box.innerText.trim() === gap.dataset.answer.trim()) {
+                        box.classList.add('correct-answer');
+                    } else {
+                        box.classList.add('wrong-answer');
+                        isCorrect = false;
+                    }
+                } else {
+                    isCorrect = false;
+                }
+            });
+            if (filledCount === 0) isCorrect = false;
+        }
+
+        if (isCorrect) triggerSuccess(); 
+        else {
+             let btn = document.querySelector('.check-btn');
+             container.classList.remove('state-error'); 
+             void container.offsetWidth; 
+             container.classList.add('state-error');
+             setTimeout(function(){container.classList.remove('state-error')}, 600);
+        }
+    }
+
+    function triggerError() {
+        container.classList.remove('state-error'); void container.offsetWidth; container.classList.add('state-error');
+        setTimeout(function(){container.classList.remove('state-error')}, 600);
+    }
+    function triggerSuccess() {
+        container.classList.add('state-success');
+        let btn = document.querySelector('.check-btn'); if(btn) { btn.innerText = lang.win; btn.style.pointerEvents = 'none'; }
+        fireworks();
+    }
+    function finalWin() {
+        container.innerHTML = '<div class="question">' + lang.win + '</div>'; container.className = 'state-win-final';
+        fireworks(); setInterval(fireworks, 1500);
+    }
+    function fireworks() {
+        let cx = window.innerWidth / 2; let cy = window.innerHeight / 2; const c = ['#ffd700', '#ff4757', '#2ecc71', '#3498db', '#a29bfe'];
+        for(let i=0; i<50; i++) {
+            let p = document.createElement('div'); p.className = 'fw-particle'; p.style.left = cx + 'px'; p.style.top = cy + 'px';
+            p.style.background = c[Math.floor(Math.random() * c.length)]; let a = Math.random() * Math.PI * 2; let v = 50 + Math.random() * 200;
+            p.style.setProperty('--tx', Math.cos(a)*v + 'px'); p.style.setProperty('--ty', Math.sin(a)*v + 'px');
+            document.body.appendChild(p); setTimeout(function(){p.remove()}, 1000);
+        }
+    }
+    
+    init();
+    if(mode !== 'quiz') setupDragLogic();
+})();
+<\/script>
+</body>
+</html>`;
+
+            const escapedHTML = innerHTML.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+            const iframeCode = `<iframe style="width: 100%; height: 100%; border: none; background: transparent;" allowtransparency="true" srcdoc="${escapedHTML}"></iframe>`;
+
+            document.getElementById('generated-code').value = iframeCode;
+            document.getElementById('previewFrame').srcdoc = innerHTML;
+        }
+
+        function copyCode() {
+            generateCode(); 
+            const codeArea = document.getElementById('generated-code');
+            codeArea.select();
+            document.execCommand('copy');
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = 'Скопировано!';
+            btn.style.background = '#2ecc71';
+            setTimeout(() => { 
+                btn.innerText = 'СГЕНЕРИРОВАТЬ IFRAME-КОД'; 
+                btn.style.background = 'linear-gradient(135deg, #6c5ce7, #a29bfe)';
+            }, 2000);
+        }
+
+        let previewTimeout;
+        function debounceGenerate() {
+            clearTimeout(previewTimeout);
+            previewTimeout = setTimeout(generateCode, 800);
+        }
+
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('input', debounceGenerate);
+            el.addEventListener('change', debounceGenerate);
+        });
+
+        toggleTaskInputs();
+        debounceGenerate();
+    </script>
+</body>
+</html>
