@@ -6,9 +6,9 @@
     <title>Genially Task Builder - ELT Workshop</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
-        
+
         body { font-family: 'Poppins', sans-serif; background-color: #1a1a24; color: #e0e0ff; display: flex; padding: 20px; gap: 20px; height: 100vh; margin: 0; box-sizing: border-box; overflow: hidden; position: relative; }
-        
+
         body::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 15% 50%, rgba(76, 58, 120, 0.2), transparent 25%), radial-gradient(circle at 85% 30%, rgba(41, 128, 185, 0.15), transparent 25%); z-index: -1; }
         .stars { position: absolute; width: 2px; height: 2px; background: transparent; box-shadow: 150px 200px #FFF, 300px 50px #FFF, 500px 500px #FFF, 800px 100px #FFF, 900px 400px #FFF, 1200px 200px #FFF, 1400px 600px #FFF, 50px 800px #FFF, 400px 900px #FFF, 1000px 800px #FFF; z-index: -1; animation: twinkle 4s infinite alternate; }
         @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; box-shadow: 150px 200px #FFF, 300px 50px #ffddaa, 500px 500px #FFF, 800px 100px #aad4ff, 900px 400px #FFF, 1200px 200px #FFF, 1400px 600px #ffddaa, 50px 800px #FFF, 400px 900px #aad4ff, 1000px 800px #FFF; } }
@@ -16,14 +16,14 @@
         .editor-panel, .preview-panel { background-color: rgba(30, 30, 45, 0.85); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid rgba(255, 255, 255, 0.05); z-index: 1; }
         .editor-panel { width: 45%; display: flex; flex-direction: column; overflow-y: auto; }
         .preview-panel { width: 55%; display: flex; flex-direction: column; position: relative; }
-        
+
         .editor-panel::-webkit-scrollbar { width: 8px; }
         .editor-panel::-webkit-scrollbar-thumb { background: #4b4b6a; border-radius: 4px; }
-        
+
         h1 { color: #a29bfe; font-weight: 800; font-size: 26px; margin: 0 0 5px 0; text-align: center; text-transform: uppercase; letter-spacing: 2px;}
         .subtitle { text-align: center; color: #8e8eaf; font-size: 12px; margin-bottom: 20px; letter-spacing: 0.5px;}
         h3 { color: #d0cfff; font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid #4b4b6a; padding-bottom: 5px; margin-top: 25px; text-transform: uppercase; letter-spacing: 1px;}
-        
+
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 12px; color: #b5b5c3; text-transform: uppercase;}
         input[type="text"], select, textarea { width: 100%; padding: 10px 15px; border-radius: 10px; border: 1px solid #4b4b6a; background-color: #272738; color: #fff; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; transition: 0.3s; }
@@ -31,17 +31,17 @@
         input[type="color"] { padding: 0; border: none; width: 100%; height: 36px; border-radius: 8px; cursor: pointer; background: transparent; }
         input[type="number"] { width: 100%; padding: 10px 15px; border-radius: 10px; border: 1px solid #4b4b6a; background-color: #272738; color: #fff; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; transition: 0.3s; }
         textarea { resize: vertical; min-height: 100px; white-space: pre; }
-        
+
         .flex-row { display: flex; gap: 15px; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; }
         .flex-col { flex: 1; min-width: 120px; }
         .tool-btn { background: #4b4b6a; color: #fff; border: none; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; margin-left: 10px; transition: 0.2s;}
         .tool-btn:hover { background: #a29bfe; color: #000; }
 
         #previewFrame { width: 100%; flex: 1; border: 2px dashed #4b4b6a; border-radius: 15px; background-color: #2a2a35; background-image: linear-gradient(45deg, #1e1e2d 25%, transparent 25%, transparent 75%, #1e1e2d 75%, #1e1e2d), linear-gradient(45deg, #1e1e2d 25%, transparent 25%, transparent 75%, #1e1e2d 75%, #1e1e2d); background-size: 20px 20px; background-position: 0 0, 10px 10px;}
-        
-        button.gen-btn { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 15px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 800; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); margin-top: 20px;}
-        button.gen-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6); }
-        
+
+        button.gen-btn { width: 100%; padding: 15px; border: none; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 800; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        button.gen-btn:hover { transform: translateY(-2px); }
+
         #generated-code { height: 80px; margin-top: 10px; background: #1a1a24; border-color: #4b4b6a; color: #4ae38c; font-family: monospace; font-size: 11px;}
         .hint { font-size: 11px; color: #8e8eaf; margin-top: 4px; line-height: 1.3;}
     </style>
@@ -52,13 +52,13 @@
     <div class="editor-panel">
         <h1>Genially Task Builder!</h1>
         <div class="subtitle">Alina Pogudina 2026 @ELT_workshop</div>
-        
+
         <div class="flex-row">
             <div class="form-group flex-col">
                 <label>Язык интерфейса</label>
                 <select id="uiLang" onchange="debounceGenerate()">
                     <option value="EN">English</option>
-                    <option value="RU">Русский</option>
+                    <option value="RU" selected>Русский</option>
                     <option value="ES">Español</option>
                     <option value="FR">Français</option>
                     <option value="DE">Deutsch</option>
@@ -73,6 +73,16 @@
                     <option value="match">Matching (Сопоставить колонки)</option>
                 </select>
             </div>
+        </div>
+
+        <h3>Настройки Фона</h3>
+        <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+                <label style="margin:0;">Свой фон</label>
+                <button class="tool-btn" onclick="document.getElementById('file-bg').click()" style="margin: 0; padding: 2px 8px; font-size: 11px;">📂 Загрузить с ПК</button>
+            </div>
+            <input type="text" id="bgImg" value="" placeholder="Вставьте URL фона или загрузите с ПК" oninput="debounceGenerate()">
+            <input type="file" id="file-bg" accept="image/*" style="display:none;" onchange="handleBgUpload(event)">
         </div>
 
         <h3>Шрифты и Цвета</h3>
@@ -214,7 +224,16 @@ meows</textarea>
             </div>
         </div>
 
-        <button class="gen-btn" id="copyBtn" onclick="copyCode()">Сгенерировать Iframe-код</button>
+        <div class="flex-row" style="margin-top:20px; gap:10px;">
+            <button class="gen-btn" onclick="saveProject()" style="flex:1; margin-top:0; padding:12px; font-size:13px; background: #3a3a4a; border: 1px solid #4b4b6a; color: #a29bfe;">Сохранить проект</button>
+            <button class="gen-btn" onclick="document.getElementById('projectFile').click()" style="flex:1; margin-top:0; padding:12px; font-size:13px; background: #3a3a4a; border: 1px solid #4b4b6a; color: #a29bfe;">Загрузить проект</button>
+        </div>
+        <div class="flex-row" style="margin-top:10px; gap:10px;">
+            <button class="gen-btn" id="downloadHtmlBtn" onclick="downloadHtmlFile()" style="flex:1; margin-top:0; padding:12px; font-size:13px; background: #2e7d32; color: #fff; border: 1px solid #4b4b6a;">Скачать HTML файл</button>
+            <button class="gen-btn" id="copyIframeBtn" onclick="copyIframeCode()" style="flex:1; margin-top:0; padding:12px; font-size:13px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; border: none;">Скопировать iframe</button>
+        </div>
+        <input type="file" id="projectFile" accept=".json" style="display:none;" onchange="loadProject(event)">
+
         <textarea id="generated-code" readonly placeholder="Ваш код появится здесь..."></textarea>
     </div>
 
@@ -224,6 +243,22 @@ meows</textarea>
     </div>
 
     <script>
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5242880) {
+                alert("Файл слишком большой! Максимальный размер: 5 МБ.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('bgImg').value = e.target.result;
+                debounceGenerate();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
         function toggleTaskInputs() {
             let mode = document.getElementById('taskType').value;
             document.getElementById('sec-quiz').style.display = mode === 'quiz' ? 'block' : 'none';
@@ -262,20 +297,20 @@ meows</textarea>
             else if (mode === 'gap') {
                 data.q = document.getElementById('gapQ').value;
                 data.layout = document.getElementById('gapLayout').value;
-                
+
                 let rawText = document.getElementById('gapText').value;
                 let ansText = document.getElementById('gapAnswers').value.split('\n').map(s=>s.trim()).filter(s=>s);
-                
+
                 let parts = rawText.split('*');
                 let htmlString = '';
-                
+
                 for(let i = 0; i < parts.length; i++) {
                     htmlString += parts[i].replace(/\\n/g, '<br>');
                     if (i < parts.length - 1 && ansText[i]) {
                         htmlString += '<span class="gap drop-zone" data-answer="' + ansText[i] + '"></span>';
                     }
                 }
-                
+
                 data.htmlText = htmlString;
                 data.words = ansText;
             }
@@ -283,6 +318,7 @@ meows</textarea>
             return {
                 lang: document.getElementById('uiLang').value,
                 mode: mode,
+                bgImg: document.getElementById('bgImg').value.trim(),
                 qFont: document.getElementById('qFont').value,
                 aFont: document.getElementById('aFont').value,
                 qColor: document.getElementById('qColor').value,
@@ -298,27 +334,147 @@ meows</textarea>
             };
         }
 
+        function saveProject() {
+            const data = {
+                uiLang: document.getElementById('uiLang').value,
+                taskType: document.getElementById('taskType').value,
+                bgImg: document.getElementById('bgImg').value,
+                qFont: document.getElementById('qFont').value,
+                aFont: document.getElementById('aFont').value,
+                qColor: document.getElementById('qColor').value,
+                aColor: document.getElementById('aColor').value,
+                boxColor: document.getElementById('boxColor').value,
+                neonColor: document.getElementById('neonColor').value,
+                qFontSize: document.getElementById('qFontSize').value,
+                aFontSize: document.getElementById('aFontSize').value,
+                btnColor: document.getElementById('btnColor').value,
+                winFinalText: document.getElementById('winFinalText').value,
+                winFinalColor: document.getElementById('winFinalColor').value,
+                gapQ: document.getElementById('gapQ').value,
+                gapLayout: document.getElementById('gapLayout').value,
+                gapText: document.getElementById('gapText').value,
+                gapAnswers: document.getElementById('gapAnswers').value,
+                quizQ: document.getElementById('quizQ').value,
+                quizA: document.getElementById('quizA').value,
+                sortQ: document.getElementById('sortQ').value,
+                sortA: document.getElementById('sortA').value,
+                matchQ: document.getElementById('matchQ').value,
+                matchLeft: document.getElementById('matchLeft').value,
+                matchRight: document.getElementById('matchRight').value
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (data.winFinalText.trim() || 'task') + '_project.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function loadProject(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.uiLang !== undefined) document.getElementById('uiLang').value = data.uiLang;
+                    if (data.taskType !== undefined) {
+                        document.getElementById('taskType').value = data.taskType;
+                        toggleTaskInputs();
+                    }
+                    if (data.bgImg !== undefined) document.getElementById('bgImg').value = data.bgImg;
+                    if (data.qFont !== undefined) document.getElementById('qFont').value = data.qFont;
+                    if (data.aFont !== undefined) document.getElementById('aFont').value = data.aFont;
+                    if (data.qColor !== undefined) document.getElementById('qColor').value = data.qColor;
+                    if (data.aColor !== undefined) document.getElementById('aColor').value = data.aColor;
+                    if (data.boxColor !== undefined) document.getElementById('boxColor').value = data.boxColor;
+                    if (data.neonColor !== undefined) document.getElementById('neonColor').value = data.neonColor;
+                    if (data.qFontSize !== undefined) document.getElementById('qFontSize').value = data.qFontSize;
+                    if (data.aFontSize !== undefined) document.getElementById('aFontSize').value = data.aFontSize;
+                    if (data.btnColor !== undefined) document.getElementById('btnColor').value = data.btnColor;
+                    if (data.winFinalText !== undefined) document.getElementById('winFinalText').value = data.winFinalText;
+                    if (data.winFinalColor !== undefined) document.getElementById('winFinalColor').value = data.winFinalColor;
+                    if (data.gapQ !== undefined) document.getElementById('gapQ').value = data.gapQ;
+                    if (data.gapLayout !== undefined) document.getElementById('gapLayout').value = data.gapLayout;
+                    if (data.gapText !== undefined) document.getElementById('gapText').value = data.gapText;
+                    if (data.gapAnswers !== undefined) document.getElementById('gapAnswers').value = data.gapAnswers;
+                    if (data.quizQ !== undefined) document.getElementById('quizQ').value = data.quizQ;
+                    if (data.quizA !== undefined) document.getElementById('quizA').value = data.quizA;
+                    if (data.sortQ !== undefined) document.getElementById('sortQ').value = data.sortQ;
+                    if (data.sortA !== undefined) document.getElementById('sortA').value = data.sortA;
+                    if (data.matchQ !== undefined) document.getElementById('matchQ').value = data.matchQ;
+                    if (data.matchLeft !== undefined) document.getElementById('matchLeft').value = data.matchLeft;
+                    if (data.matchRight !== undefined) document.getElementById('matchRight').value = data.matchRight;
+
+                    debounceGenerate();
+                    alert('Проект успешно загружен!');
+                } catch (err) {
+                    alert('Ошибка при чтении файла проекта: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function downloadHtmlFile() {
+            generateCode();
+            const htmlContent = document.getElementById('previewFrame').srcdoc;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (document.getElementById('winFinalText').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '_') || 'task') + '.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const btn = document.getElementById('downloadHtmlBtn');
+            btn.innerText = '✅ ФАЙЛ СКАЧАН!';
+            setTimeout(() => { btn.innerText = 'Скачать HTML файл'; }, 2000);
+        }
+
+        function copyIframeCode() {
+            generateCode();
+            const htmlCode = document.getElementById('generated-code').value;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = htmlCode;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const btn = document.getElementById('copyIframeBtn');
+            btn.innerText = '✅ IFRAME СКОПИРОВАН!';
+            setTimeout(() => { btn.innerText = 'Скопировать iframe'; }, 2000);
+        }
+
         function generateCode() {
             const conf = getInputs();
+            const bgCSS = conf.bgImg ? `background: url('${conf.bgImg}') center/cover no-repeat !important;` : 'background: transparent;';
 
-            const innerHTML = `<!DOCTYPE html>
+            const safeHtmlCode = `<!DOCTYPE html>
 <html lang="${conf.lang.toLowerCase()}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Comfortaa:wght@700&family=Jura:wght@700&family=Kurale&family=Marck+Script&family=Montserrat:wght@600;800&family=Neucha&family=Roboto:wght@500&family=Russo+One&display=swap');
-    
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; touch-action: none;}
+
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; ${bgCSS} overflow: hidden; touch-action: none;}
     * { box-sizing: border-box !important; -webkit-tap-highlight-color: transparent;}
-    
+
     #task-container { 
         position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; 
         padding: 20px !important; overflow-y: auto !important; overflow-x: hidden !important;
         display: flex !important; flex-direction: column !important; align-items: center !important; 
         background: transparent !important; transition: 0.4s;
     }
-    
+
     #task-container::-webkit-scrollbar { width: 6px; }
     #task-container::-webkit-scrollbar-thumb { background: ${conf.neonColor}; border-radius: 10px; }
 
@@ -339,13 +495,13 @@ meows</textarea>
         user-select: none; -webkit-user-select: none;
     }
     .item-box:active { cursor: grabbing !important; }
-    
+
     .dragging-ghost { opacity: 0.9 !important; border-color: ${conf.neonColor} !important; box-shadow: 0 15px 30px rgba(0,0,0,0.6) !important; z-index: 9999 !important; pointer-events: none !important;}
     .dragging { opacity: 0 !important; }
 
     /* АНИМАЦИИ И ЦВЕТА ДЛЯ ПРОВЕРКИ (ТОЛЬКО РАМКИ И СВЕЧЕНИЕ!) */
     @keyframes errorShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-15px); } 40%, 80% { transform: translateX(15px); } }
-    
+
     .item-box.correct-answer { border-color: #ffd700 !important; box-shadow: 0 0 15px #ffd700 !important; }
     .item-box.wrong-answer { border-color: #ff4757 !important; box-shadow: 0 0 15px #ff4757 !important; animation: errorShake 0.4s ease !important; }
 
@@ -362,10 +518,10 @@ meows</textarea>
     /* SORT & MATCH */
     .sort-list { display: flex !important; flex-direction: column !important; gap: 10px !important; width: 100% !important; max-width: 500px !important; margin-bottom: 30px !important; }
     .sort-list .item-box { width: 100% !important; position: relative !important; touch-action: none;}
-    
+
     .match-wrapper { display: flex !important; gap: 20px !important; width: 100% !important; max-width: 800px !important; justify-content: center !important; margin-bottom: 30px !important;}
     .match-col { display: flex !important; flex-direction: column !important; gap: 10px !important; flex: 1 !important; }
-    
+
     /* Левая колонка Matching использует тот же цвет, но с легкой тенью и без ховера */
     .match-left .item-box { cursor: default !important; border: 2px solid rgba(255,255,255,0.1) !important; box-shadow: inset 0 0 10px rgba(0,0,0,0.3) !important; }
     .match-right .item-box { border: 2px dashed rgba(255,255,255,0.5) !important; touch-action: none;}
@@ -376,12 +532,12 @@ meows</textarea>
     .gap-wrapper.bottom { flex-direction: column-reverse !important; }
     .gap-wrapper.left { flex-direction: row !important; align-items: flex-start !important; }
     .gap-wrapper.right { flex-direction: row-reverse !important; align-items: flex-start !important; }
-    
+
     .word-bank { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; justify-content: center !important; padding: 15px !important; border: 2px dashed rgba(255,255,255,0.3) !important; border-radius: 15px !important; background: rgba(0,0,0,0.3) !important; width: 100% !important; min-height: 70px !important;}
     .gap-wrapper.left .word-bank, .gap-wrapper.right .word-bank { flex-direction: column !important; width: 220px !important; flex: none !important; align-items: stretch !important; }
-    
+
     .gap-text-container { flex: 1 !important; width: 100% !important; font-family: ${conf.qFont} !important; color: ${conf.qColor} !important; font-size: ${conf.qFontSize}px !important; line-height: 2.2 !important; text-align: center !important; }
-    
+
     .gap { 
         display: inline-flex !important; align-items: center !important; justify-content: center !important; 
         min-width: 100px !important; height: 40px !important; margin: 0 8px !important; vertical-align: middle !important; 
@@ -389,7 +545,7 @@ meows</textarea>
         transition: 0.3s !important; overflow: hidden !important; padding: 0 !important; box-sizing: border-box !important;
     }
     .gap.drag-over { border-color: ${conf.neonColor} !important; background: rgba(255,255,255,0.1) !important; box-shadow: 0 0 10px ${conf.neonColor} !important; transform: scale(1.05) !important; }
-    
+
     .gap:not(:empty) { border: none !important; background: transparent !important; }
     .gap .item-box { margin: 0 !important; width: 100% !important; height: 100% !important; box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;}
 
@@ -473,16 +629,16 @@ meows</textarea>
     function buildQuizStep() {
         container.innerHTML = '';
         let stepData = data.quizData[currentQuizIdx];
-        
+
         let qEl = document.createElement('div'); qEl.className = 'question'; qEl.innerHTML = stepData.q; container.appendChild(qEl);
         let grid = document.createElement('div'); grid.className = 'quiz-grid';
-        
+
         let correctCount = 0;
         stepData.options.forEach(function(o){ if(o.correct) correctCount++; });
         let isSingleChoice = (correctCount === 1);
 
         let opts = [...stepData.options].sort(function(){return Math.random()-0.5});
-        
+
         opts.forEach(function(opt) {
             let box = document.createElement('div'); box.className = 'item-box'; box.innerText = opt.text; box.dataset.correct = opt.correct;
             box.onclick = function() { 
@@ -522,7 +678,7 @@ meows</textarea>
         document.addEventListener('dragover', function(e) {
             e.preventDefault();
             if(!draggedEl) return;
-            
+
             if (mode === 'gap') {
                 let gap = e.target.closest('.gap');
                 document.querySelectorAll('.drag-over').forEach(function(el){ el.classList.remove('drag-over'); });
@@ -540,7 +696,7 @@ meows</textarea>
         document.addEventListener('drop', function(e) {
             e.preventDefault();
             if(!draggedEl || mode !== 'gap') return;
-            
+
             let gap = e.target.closest('.gap');
             let bank = e.target.closest('.word-bank');
             let bankEl = document.querySelector('.word-bank');
@@ -580,11 +736,11 @@ meows</textarea>
         document.addEventListener('touchmove', function(e) {
             if(!draggedEl || !ghostEl) return;
             e.preventDefault(); 
-            
+
             let touch = e.touches[0];
             ghostEl.style.left = (touch.clientX - ghostEl.offsetWidth/2) + 'px';
             ghostEl.style.top = (touch.clientY - ghostEl.offsetHeight/2) + 'px';
-            
+
             if(mode === 'gap') {
                 let dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
                 let gap = dropTarget ? dropTarget.closest('.gap') : null;
@@ -603,7 +759,7 @@ meows</textarea>
 
         document.addEventListener('touchend', function(e) {
             if(!draggedEl || !ghostEl) return;
-            
+
             let touch = e.changedTouches[0];
             let dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
 
@@ -672,9 +828,9 @@ meows</textarea>
         let wrapper = document.createElement('div'); wrapper.className = 'gap-wrapper ' + data.layout;
         let bank = document.createElement('div'); bank.className = 'word-bank drop-zone';
         let textCont = document.createElement('div'); textCont.className = 'gap-text-container';
-        
+
         textCont.innerHTML = data.htmlText;
-        
+
         let words = [...data.words].sort(function(){return Math.random()-0.5});
         words.forEach(function(word) {
             let box = document.createElement('div'); box.className = 'item-box draggable'; box.innerText = word; box.draggable = true;
@@ -701,7 +857,7 @@ meows</textarea>
                 }
             });
             if(!hasSel) isCorrect = false;
-            
+
             if (isCorrect) {
                 triggerSuccess();
                 setTimeout(function() {
@@ -789,7 +945,7 @@ meows</textarea>
             document.body.appendChild(p); setTimeout(function(){p.remove()}, 1000);
         }
     }
-    
+
     init();
     if(mode !== 'quiz') setupDragLogic();
 })();
@@ -797,31 +953,51 @@ meows</textarea>
 </body>
 </html>`;
 
-            const escapedHTML = innerHTML.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+            const escapedHTML = safeHtmlCode.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
             const iframeCode = `<iframe style="width: 100%; height: 100%; border: none; background: transparent;" allowtransparency="true" srcdoc="${escapedHTML}"></iframe>`;
 
             document.getElementById('generated-code').value = iframeCode;
-            document.getElementById('previewFrame').srcdoc = innerHTML;
+            document.getElementById('previewFrame').srcdoc = safeHtmlCode;
         }
 
-        function copyCode() {
-            generateCode(); 
-            const codeArea = document.getElementById('generated-code');
-            codeArea.select();
+        function copyIframeCode() {
+            generateCode();
+            const htmlCode = document.getElementById('generated-code').value;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = htmlCode;
+            document.body.appendChild(tempArea);
+            tempArea.select();
             document.execCommand('copy');
-            const btn = document.getElementById('copyBtn');
-            btn.innerText = 'Скопировано!';
-            btn.style.background = '#2ecc71';
-            setTimeout(() => { 
-                btn.innerText = 'СГЕНЕРИРОВАТЬ IFRAME-КОД'; 
-                btn.style.background = 'linear-gradient(135deg, #6c5ce7, #a29bfe)';
-            }, 2000);
+            document.body.removeChild(tempArea);
+
+            const btn = document.getElementById('copyIframeBtn');
+            btn.innerText = '✅ IFRAME СКОПИРОВАН!';
+            setTimeout(() => { btn.innerText = 'Скопировать iframe'; }, 2000);
+        }
+
+        function downloadHtmlFile() {
+            generateCode();
+            const htmlContent = document.getElementById('previewFrame').srcdoc;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (document.getElementById('winFinalText').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '_') || 'task') + '.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const btn = document.getElementById('downloadHtmlBtn');
+            btn.innerText = '✅ ФАЙЛ СКАЧАН!';
+            setTimeout(() => { btn.innerText = 'Скачать HTML файл'; }, 2000);
         }
 
         let previewTimeout;
         function debounceGenerate() {
             clearTimeout(previewTimeout);
-            previewTimeout = setTimeout(generateCode, 800);
+            previewTimeout = setTimeout(generateCode, 300);
         }
 
         document.querySelectorAll('input, select, textarea').forEach(el => {
